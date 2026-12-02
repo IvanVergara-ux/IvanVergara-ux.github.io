@@ -29,7 +29,7 @@
 .project-filter[aria-pressed='true'] {
   border-color: var(--color-text);
   background: var(--color-text);
-  color: var(--color-surface);
+  color: var(--color-bg);
 }
 
 .project-filter__count {
@@ -57,6 +57,7 @@
 
 .project {
   display: grid;
+  transition: border-color 200ms ease;
   grid-template-rows: auto 1fr;
   overflow: hidden;
   border: 1px solid var(--color-line);
@@ -69,10 +70,22 @@
   place-items: center;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--color-line);
   background:
-    radial-gradient(60% 70% at 25% 30%, color-mix(in srgb, var(--brillo-menta) 60%, transparent), transparent 70%),
-    radial-gradient(55% 65% at 80% 75%, color-mix(in srgb, var(--brillo-cielo) 70%, transparent), transparent 70%),
+    radial-gradient(60% 70% at 30% 20%, var(--glow), transparent 70%),
     var(--color-bg-tint);
+}
+
+.project__preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../../assets/topografia.svg') center / 220% auto no-repeat;
+  opacity: var(--topo-opacity);
+  filter: var(--topo-filter);
 }
 
 .project__preview img {
@@ -92,6 +105,7 @@
 }
 
 .device__label {
+  font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -102,7 +116,7 @@
   width: 34%;
   aspect-ratio: 9 / 18;
   margin-top: 18%;
-  border: 6px solid var(--color-text);
+  border: 6px solid var(--color-line-strong);
   border-radius: 26px 26px 0 0;
   border-bottom: 0;
 }
@@ -112,16 +126,17 @@
   aspect-ratio: 16 / 9;
   margin-top: 14%;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
-  border-top: 22px solid var(--color-text);
+  border-top: 22px solid var(--color-line-strong);
 }
 
 .device--terminal {
   width: 72%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
-  background: var(--color-text);
-  color: var(--brillo-menta);
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  background: var(--code-bg);
+  color: var(--code-str);
+  font-family: var(--font-code);
+  box-shadow: 0 0 0 1px var(--code-line), var(--shadow-float);
   place-items: start;
   text-align: left;
 }
@@ -134,7 +149,7 @@
 
 .device--terminal .device__label::before {
   content: '$ run ';
-  color: color-mix(in srgb, var(--brillo-menta) 55%, transparent);
+  color: var(--code-muted);
 }
 
 .project__body {
@@ -145,7 +160,7 @@
 }
 
 .project__kind {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -178,8 +193,10 @@
 .project__stack li {
   padding: 2px var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+  font-family: var(--font-code);
   font-size: var(--text-xs);
   font-weight: 600;
 }
@@ -206,4 +223,14 @@
   .project-grid {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 560px) {
+  .project-filters {
+    justify-content: center;
+  }
+}
+
+.project:hover {
+  border-color: var(--color-line-strong);
 }

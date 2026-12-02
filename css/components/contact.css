@@ -12,8 +12,15 @@
   align-items: center;
   padding: clamp(var(--space-6), 5vw, var(--space-8));
   border-radius: var(--radius-xl);
-  background: var(--color-text);
-  color: var(--color-surface);
+  border: 1px solid var(--color-band-line);
+  background: var(--color-band);
+  color: var(--color-band-text);
+}
+
+.contact-card {
+  background:
+    radial-gradient(55% 70% at 6% 100%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 70%),
+    var(--color-band);
 }
 
 .contact-card::before {
@@ -21,10 +28,9 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(45% 60% at 10% 100%, color-mix(in srgb, var(--color-accent) 55%, transparent), transparent 70%),
-    linear-gradient(to right, color-mix(in srgb, var(--color-surface) 7%, transparent) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-surface) 7%, transparent) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size);
+  background: url('../../assets/topografia.svg') left bottom / 150% auto no-repeat;
+  opacity: 0.08;
+  filter: invert(1);
 }
 
 .contact-card__copy {
@@ -39,7 +45,7 @@
 
 .contact-card__text {
   max-width: 46ch;
-  color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  color: var(--color-band-muted);
   font-size: var(--text-lg);
 }
 
@@ -54,15 +60,15 @@
   grid-template-columns: auto 6rem 1fr;
   align-items: center;
   gap: var(--space-3);
-  color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  color: var(--color-band-muted);
   font-size: var(--text-sm);
 }
 
 .contact-card__details .text-link {
   padding-block: var(--space-2);
-  color: var(--color-surface);
+  color: var(--color-band-text);
   font-size: var(--text-base);
-  text-decoration-color: var(--brillo-menta);
+  text-decoration-color: var(--color-accent);
   overflow-wrap: anywhere;
 }
 
@@ -73,6 +79,30 @@
 }
 
 @media (max-width: 560px) {
+  .contact-card__copy {
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* Ícono y nombre juntos en una línea, el dato debajo; todo centrado */
+  .contact-card__details {
+    justify-items: center;
+    gap: var(--space-4);
+  }
+
+  .contact-card__details li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .contact-card__details .text-link {
+    flex-basis: 100%;
+    justify-content: center;
+    padding-block: var(--space-1);
+  }
+
   .contact-card {
     padding: var(--space-5);
     border-radius: var(--radius-lg);
@@ -80,10 +110,6 @@
 }
 
 @media (max-width: 480px) {
-  .contact-card__details li {
-    grid-template-columns: auto 1fr;
-  }
-
   .contact-card__details .text-link {
     grid-column: 1 / -1;
   }

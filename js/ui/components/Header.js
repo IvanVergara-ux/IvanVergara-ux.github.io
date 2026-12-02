@@ -12,9 +12,11 @@ export class Header extends Component {
   #menuOpen = false;
   #activeHref = null;
   #localeToFocus = null;
+  #theme;
 
-  constructor({ person, brand, navigation, languages = [], ...deps }) {
+  constructor({ person, brand, navigation, languages = [], theme = null, ...deps }) {
     super(deps);
+    this.#theme = theme;
     this.#person = person;
     this.#brand = brand;
     this.#navigation = navigation;
@@ -27,6 +29,11 @@ export class Header extends Component {
       if (localeButton) {
         this.#localeToFocus = localeButton.dataset.locale;
         this.i18n.setLocale(localeButton.dataset.locale);
+        return;
+      }
+      if (event.target.closest('[data-theme-toggle]')) {
+        this.#theme?.toggle();
+        this.#paintThemeToggle();
         return;
       }
       if (event.target.closest('[data-menu-toggle]')) {
@@ -79,6 +86,7 @@ export class Header extends Component {
               `,
             )}
           </div>
+          ${this.#themeToggle()}
           <a class="button button--dark button--sm topbar__cta" href="#contacto">${this.t('nav.contact')}</a>
           <button type="button" class="topbar__toggle" data-menu-toggle aria-controls="menu-principal" aria-expanded="false">
             <span class="visually-hidden" data-menu-label>${this.t('a11y.openMenu')}</span>
@@ -99,6 +107,24 @@ export class Header extends Component {
     if (!this.#localeToFocus) return;
     this.root.querySelector(`[data-locale="${this.#localeToFocus}"]`)?.focus();
     this.#localeToFocus = null;
+  }
+
+  /** Botón de tema: muestra el ícono del modo al que lleva (sol en oscuro, luna en claro). */
+  #themeToggle() {
+    const next = this.#theme?.next ?? 'light';
+    const label = this.t(next === 'light' ? 'a11y.themeToLight' : 'a11y.themeToDark');
+    return html`
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="${label}" title="${label}">
+        ${next === 'light' ? icons.sun(18) : icons.moon(18)}
+      </button>
+    `;
+  }
+
+  #paintThemeToggle() {
+    const button = this.root.querySelector('[data-theme-toggle]');
+    if (!button) return;
+    button.outerHTML = this.#themeToggle().toString();
+    this.root.querySelector('[data-theme-toggle]')?.focus();
   }
 
   #setMenu(open) {

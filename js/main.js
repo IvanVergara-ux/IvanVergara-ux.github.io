@@ -7,13 +7,13 @@ import { LocalePreference, detectInitialLocale } from './i18n/LocalePreference.j
 import { DocumentMeta } from './services/DocumentMeta.js';
 import { MotionPreference } from './services/MotionPreference.js';
 import { WordRotator } from './services/WordRotator.js';
-import { CountUp } from './services/CountUp.js';
 import { ScrollState } from './services/ScrollState.js';
 import { SectionSpy } from './services/SectionSpy.js';
 import { ServiceWorkerRegistrar } from './services/ServiceWorkerRegistrar.js';
 import { Analytics } from './services/Analytics.js';
 import { ClickTracker } from './services/ClickTracker.js';
 import { ExchangeRates } from './pricing/ExchangeRates.js';
+import { ThemeState } from './theme/ThemeState.js';
 
 const region = (id) => document.getElementById(id);
 
@@ -33,14 +33,14 @@ function bootstrap() {
   const motion = new MotionPreference();
   const browser = {
     createRotator: ({ element, words }) => new WordRotator({ element, words, motion }),
-    countUp: new CountUp({ motion }),
     isOnline: () => navigator.onLine,
   };
 
   const currencyPreference = new LocalePreference({ key: 'portfolio.currency' });
   const currency = createCurrencyState({ chosen: currencyPreference.load() });
 
-  const { header, components, navigation } = createComponents({ region, i18n, browser, currency });
+  const theme = new ThemeState({ document, storage: safeLocalStorage() });
+  const { header, components, navigation } = createComponents({ region, i18n, browser, currency, theme });
   const meta = new DocumentMeta({ i18n });
 
   const renderAll = () => {

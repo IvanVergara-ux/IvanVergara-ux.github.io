@@ -68,7 +68,6 @@ function prerender(html) {
   const i18n = createI18n();
   const browser = {
     createRotator: () => ({ start() {}, stop() {} }),
-    countUp: { observe() {}, disconnect() {} },
     isOnline: () => true,
   };
   const { components } = createComponents({ region, i18n, browser });
@@ -154,6 +153,8 @@ async function main() {
 
   await writeFile(`${OUT}/index.html`, output);
   await cp('assets', `${OUT}/assets`, { recursive: true });
+  await mkdir(`${OUT}/js`, { recursive: true });
+  await cp('js/theme-init.js', `${OUT}/js/theme-init.js`); // se carga aparte, antes de pintar
   await writeFile(`${OUT}/.nojekyll`, '');
   await writeSeoFiles();
   const version = await writeServiceWorker();

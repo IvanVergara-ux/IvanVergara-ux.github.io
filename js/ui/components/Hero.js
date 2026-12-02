@@ -3,7 +3,7 @@ import { html } from '../../utils/html.js';
 import { icons } from '../icons.js';
 import { avatar } from './Avatar.js';
 import { codeWindow } from './CodeWindow.js';
-import { statWithDetails } from './StatDetails.js';
+import { statsTicker } from './StatsTicker.js';
 
 export class Hero extends Component {
   #person;
@@ -13,10 +13,9 @@ export class Hero extends Component {
   #stats;
   #whatsApp;
   #createRotator;
-  #countUp;
   #rotators = [];
 
-  constructor({ person, logo, words, trustPoints, stats, whatsApp, createRotator, countUp, ...deps }) {
+  constructor({ person, logo, words, trustPoints, stats, whatsApp, createRotator, ...deps }) {
     super(deps);
     this.#person = person;
     this.#logo = logo;
@@ -25,38 +24,6 @@ export class Hero extends Component {
     this.#stats = stats;
     this.#whatsApp = whatsApp;
     this.#createRotator = createRotator;
-    this.#countUp = countUp;
-  }
-
-  bindEvents() {
-    // Antes de mostrar un panel se decide si cabe arriba; si no, se abre hacia abajo
-    const placeFrom = (event) => {
-      const stat = event.target.closest?.('[data-stat]');
-      if (stat) this.#placePanel(stat);
-    };
-    this.root.addEventListener('mouseover', placeFrom);
-    this.root.addEventListener('focusin', placeFrom);
-
-    this.root.addEventListener('click', (event) => {
-      const trigger = event.target.closest('.stat__trigger');
-      if (!trigger) return;
-      const stat = trigger.closest('[data-stat]');
-      this.#placePanel(stat);
-      this.#toggleStat(stat.classList.contains('is-open') ? null : stat);
-    });
-
-    // Cerrar al hacer clic fuera o con Escape
-    const doc = this.root.ownerDocument;
-    doc?.addEventListener('click', (event) => {
-      if (!event.target.closest('[data-stat]')) this.#toggleStat(null);
-    });
-    doc?.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const open = this.root.querySelector('[data-stat].is-open');
-      if (!open) return;
-      this.#toggleStat(null);
-      open.querySelector('.stat__trigger')?.focus();
-    });
   }
 
   template() {
@@ -73,7 +40,11 @@ export class Hero extends Component {
           <h1 class="hero__title">
             <span class="visually-hidden">${this.t('hero.titleFull')}</span>
             <span class="hero__prefix" aria-hidden="true">${this.t('hero.titlePrefix')}</span>
-            <span class="hero__rotating" aria-hidden="true" data-rotator></span>
+            <span class="hero__rotator" aria-hidden="true">
+              <span class="hero__rotating" data-rotator></span>
+              ${this.pick(this.#words).map((word) => html`<span class="hero__sizer">${word}</span>`)}
+            </span>
+            <span class="hero__suffix" aria-hidden="true">${this.t('hero.titleSuffix')}</span>
           </h1>
 
           <p class="hero__text">${this.t('hero.text')}</p>
@@ -95,18 +66,13 @@ export class Hero extends Component {
         </div>
       </div>
 
-      <div class="container">
-        <ul class="hero__stats">
-          ${this.#stats.map((stat) => statWithDetails(stat, { t: (key) => this.t(key), pick: (value) => this.pick(value) }))}
-        </ul>
-      </div>
+      ${statsTicker(this.#stats, { t: (key) => this.t(key), pick: (value) => this.pick(value) })}
     `;
   }
 
   beforeRender() {
     this.#rotators.forEach((rotator) => rotator.stop());
     this.#rotators = [];
-    this.#countUp.disconnect();
   }
 
   afterRender() {
@@ -115,23 +81,5 @@ export class Hero extends Component {
       this.#createRotator({ element, words }),
     );
     this.#rotators.forEach((rotator) => rotator.start());
-    this.#countUp.observe(this.root.querySelectorAll('[data-count]'));
-  }
-
-  #placePanel(stat) {
-    const panel = stat.querySelector('.stat__panel');
-    if (!panel) return;
-    const headerHeight = this.root.ownerDocument.getElementById('site-header')?.offsetHeight ?? 0;
-    const spaceAbove = stat.getBoundingClientRect().top - headerHeight;
-    stat.classList.toggle('opens-down', spaceAbove < panel.offsetHeight + 16);
-  }
-
-  /** Abre el panel de una cifra (o ninguno con null) y mantiene aria-expanded al día. */
-  #toggleStat(statToOpen) {
-    this.root.querySelectorAll('[data-stat]').forEach((stat) => {
-      const open = stat === statToOpen;
-      stat.classList.toggle('is-open', open);
-      stat.querySelector('.stat__trigger')?.setAttribute('aria-expanded', String(open));
-    });
   }
 }

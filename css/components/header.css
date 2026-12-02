@@ -137,6 +137,10 @@
     gap: var(--space-3);
   }
 
+  .topbar__actions {
+    gap: var(--space-2);
+  }
+
   .lang-switch__code {
     display: none;
   }
@@ -152,6 +156,35 @@
 @media (max-width: 350px) {
   .brand__name {
     display: none;
+  }
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.theme-toggle .icon {
+  animation: theme-spin 420ms var(--ease-out);
+}
+
+@keyframes theme-spin {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.7);
   }
 }
 

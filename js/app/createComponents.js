@@ -44,21 +44,22 @@ export function createI18n() {
 /**
  * @param region      función que devuelve el elemento raíz de una región por su id
  * @param i18n        servicio de idioma
- * @param browser     { createRotator, countUp, isOnline } — dependencias del navegador
+ * @param browser     { createRotator, isOnline } — dependencias del navegador
  * @param currency    estado de la moneda de los precios (si no llega, solo se muestran en COP)
+ * @param theme       estado del tema claro/oscuro (si no llega, el botón muestra el oscuro por defecto)
  */
-export function createComponents({ region, i18n, browser, currency = createCurrencyState() }) {
+export function createComponents({ region, i18n, browser, currency = createCurrencyState(), theme = null }) {
   const { person, brand, contact, languages } = siteConfig;
   const whatsApp = new WhatsAppLinkBuilder(contact.whatsapp);
   const stats = buildPortfolioStats({ projects, technologyLogos, studiedTechnologies, languages });
 
-  const header = new Header({ root: region('site-header'), i18n, person, brand, navigation, languages });
+  const header = new Header({ root: region('site-header'), i18n, person, brand, navigation, languages, theme });
 
   const components = [
     header,
     new Hero({
       root: region('inicio'), i18n, person, logo: brand.logo, words: heroWords, trustPoints, stats, whatsApp,
-      createRotator: browser.createRotator, countUp: browser.countUp,
+      createRotator: browser.createRotator,
     }),
     new Services({ root: region('servicios'), i18n, services, whatsApp, currency }),
     new Projects({ root: region('proyectos'), i18n, projects, card: new ProjectCard({ i18n }) }),

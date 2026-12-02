@@ -11,10 +11,10 @@
   padding: var(--space-2) var(--space-5) var(--space-2) var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--color-text);
-  color: var(--color-surface);
+  color: var(--color-bg);
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 14px 30px -12px rgb(14 27 23 / 55%);
+  box-shadow: var(--shadow-pop);
   opacity: 0;
   pointer-events: none;
   transform: translateY(16px);
@@ -29,6 +29,7 @@
 
 .floating-contact:hover {
   background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .floating-contact__icon {
@@ -36,10 +37,12 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .floating-contact:hover .floating-contact__icon {
-  background: var(--color-text);
+  background: var(--color-on-accent);
+  color: var(--color-accent);
 }

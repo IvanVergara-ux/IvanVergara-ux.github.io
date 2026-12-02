@@ -1,8 +1,8 @@
 // Contenido de la portada que es una lista (las frases que rotan y los puntos de confianza).
 
 export const heroWords = Object.freeze({
-  es: ['webs que venden', 'apps que fidelizan', 'sistemas eficientes', 'ventas que crecen'],
-  en: ['websites that sell', 'apps that retain', 'smart systems', 'sales that grow'],
+  es: ['páginas web', 'tiendas en línea', 'apps móviles', 'software a medida'],
+  en: ['websites', 'online stores', 'mobile apps', 'custom software'],
 });
 
 export const trustPoints = Object.freeze([

@@ -27,7 +27,7 @@
 .button--primary {
   background: var(--color-accent);
   color: var(--color-on-accent);
-  box-shadow: 0 8px 20px -10px var(--color-accent);
+  box-shadow: 0 10px 24px -12px var(--color-accent);
 }
 
 .button--primary:hover {
@@ -51,18 +51,19 @@
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--color-line);
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .button--dark {
   background: var(--color-text);
-  color: var(--color-surface);
+  color: var(--color-bg);
 }
 
 .button--dark:hover {
   background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* Enlace secundario con flecha que avanza al pasar el cursor */
@@ -81,7 +82,7 @@
 }
 
 .arrow-link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .arrow-link:hover .icon {

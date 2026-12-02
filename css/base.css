@@ -26,7 +26,9 @@ h1,
 h2,
 h3 {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
+  font-optical-sizing: auto;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
@@ -69,7 +71,8 @@ a {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* Un elemento oculto siempre gana, aunque su clase defina display */

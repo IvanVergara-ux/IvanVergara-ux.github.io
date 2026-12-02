@@ -27,6 +27,7 @@
   display: block;
   height: 0.6em;
   color: var(--color-accent);
+  font-family: var(--font-display);
   font-size: 3rem;
   font-weight: 800;
   line-height: 1;
@@ -54,8 +55,8 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
+  color: var(--color-accent-ink);
   font-weight: 700;
 }

@@ -57,7 +57,7 @@ export class Services extends Component {
           <p class="section-intro">${this.t('services.intro')}</p>
         </header>
         <div class="service-tabs">
-          <div class="service-tabs__list" role="tablist" aria-label="${this.t('services.tabs')}" aria-orientation="vertical">
+          <div class="service-tabs__list" role="tablist" aria-label="${this.t('services.tabs')}" aria-orientation="horizontal">
             ${this.#services.map((service) => this.#tab(service))}
           </div>
           ${this.#services.map((service) => this.#panel(service))}
@@ -71,9 +71,8 @@ export class Services extends Component {
     return html`
       <button type="button" role="tab" class="service-tab" id="tab-${service.id}" data-service="${service.id}"
         aria-controls="panel-${service.id}" aria-selected="${selected}" tabindex="${selected ? 0 : -1}">
-        <span class="service-tab__icon">${emblem(service.icon, { size: 26 })}</span>
+        <span class="service-tab__icon">${emblem(service.icon, { size: 24 })}</span>
         <span class="service-tab__title">${this.pick(service.title)}</span>
-        <span class="service-tab__chevron">${icons.arrow(16)}</span>
       </button>
     `;
   }
@@ -84,19 +83,22 @@ export class Services extends Component {
     return html`
       <section class="service-panel" role="tabpanel" id="panel-${service.id}" aria-labelledby="tab-${service.id}"
         ${service.id === this.#activeId ? '' : 'hidden'}>
-        <span class="service-panel__icon">${emblem(service.icon, { size: 40 })}</span>
-        <h3 class="service-panel__title">${this.pick(service.title)}</h3>
-        <p class="service-panel__text">${this.pick(service.text)}</p>
-        <h4 class="service-panel__label">${this.t('services.includes')}</h4>
-        <ul class="service-panel__includes">
-          ${service.includes.map((item) => html`<li>${icons.check(16)} ${this.pick(item)}</li>`)}
-        </ul>
-        <p class="service-panel__fit"><strong>${this.t('services.fit')}:</strong> ${this.pick(service.fit)}</p>
-        ${service.priceFrom ? this.#price(service.priceFrom) : ''}
-        <a class="button button--primary" href="${href}" target="_blank" rel="noopener noreferrer"
-          aria-label="${this.t('services.quoteLabel', { service: quote })}">
-          ${this.t('services.quote')} ${icons.arrow(18)}
-        </a>
+        <div class="service-panel__main">
+          <h3 class="service-panel__title">${this.pick(service.title)}</h3>
+          <p class="service-panel__text">${this.pick(service.text)}</p>
+          <h4 class="service-panel__label">${this.t('services.includes')}</h4>
+          <ul class="service-panel__includes">
+            ${service.includes.map((item) => html`<li>${icons.check(16)} ${this.pick(item)}</li>`)}
+          </ul>
+          <p class="service-panel__fit"><strong>${this.t('services.fit')}:</strong> ${this.pick(service.fit)}</p>
+        </div>
+        <div class="service-panel__aside">
+          ${service.priceFrom ? this.#price(service.priceFrom) : ''}
+          <a class="button button--primary service-panel__cta" href="${href}" target="_blank" rel="noopener noreferrer"
+            aria-label="${this.t('services.quoteLabel', { service: quote })}">
+            ${this.t('services.quote')} ${icons.arrow(18)}
+          </a>
+        </div>
       </section>
     `;
   }

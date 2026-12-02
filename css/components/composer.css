@@ -21,6 +21,7 @@
 .composer__legend {
   margin-bottom: var(--space-3);
   padding: 0;
+  font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.02em;

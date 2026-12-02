@@ -1,0 +1,123 @@
+/* Franja animada de la portada: proyectos, tecnologías e idiomas pasando sin cortes.
+   El contenido va dos veces seguido; al llegar a la mitad vuelve al inicio sin que se note. */
+
+.ticker {
+  margin-top: var(--space-8);
+  border-block: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+
+.ticker__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 70s linear infinite;
+}
+
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.ticker__count,
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4.25rem;
+  padding-inline: var(--space-5);
+  white-space: nowrap;
+}
+
+/* Cada cifra abre su tramo, separada por una línea vertical */
+.ticker__count {
+  margin-left: var(--space-5);
+  border-left: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.ticker__count strong {
+  color: var(--color-accent-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ticker__item {
+  padding-inline: var(--space-4);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* Logos en un solo tono (el color del texto), para que la franja no compita con el acento */
+.ticker__logo {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) invert(0.92);
+}
+
+:root[data-theme='light'] .ticker__logo {
+  filter: grayscale(1) brightness(0) invert(0.08);
+}
+
+.ticker__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.25rem;
+  padding-inline: 3px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font: 600 0.65rem / 1 var(--font-code);
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Con "reducir movimiento" la franja queda quieta y se recorre deslizando */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .ticker__track {
+    animation: none;
+  }
+
+  .ticker__group + .ticker__group {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .ticker {
+    margin-top: var(--space-7);
+  }
+
+  .ticker__track {
+    animation-duration: 55s;
+  }
+
+  .ticker__count,
+  .ticker__item {
+    min-height: 3.5rem;
+  }
+}
