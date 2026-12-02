@@ -2,10 +2,11 @@
 //
 // Estrategia:
 //   - Al instalarse guarda todos los archivos del sitio.
-//   - Páginas: muestra al instante la versión guardada y, en segundo plano, descarga la nueva
-//     (si no hay ninguna guardada, usa la red).
+//   - Páginas: primero la red, para que siempre se vea la versión publicada más reciente;
+//     si no hay internet o tarda más de 3 segundos, se muestra la versión guardada.
 //   - Resto de archivos del sitio: primero lo guardado; si no está, la red.
-//   - Cada compilación nueva cambia la versión y borra la caché anterior.
+//   - Cada compilación nueva cambia la versión y borra la caché anterior. Si el visitante tenía
+//     abierta una versión vieja, la página se recarga sola con la nueva (no tiene que hacer nada).
 //   - Solo atiende las rutas del portafolio: otros proyectos publicados en el mismo dominio no se tocan.
 
 const CACHE = 'portafolio-__VERSION__';
@@ -22,12 +23,21 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter((key) => key !== CACHE);
+    await Promise.all(old.map((key) => caches.delete(key)));
+    await self.clients.claim();
+    // Había una versión anterior guardada: las pestañas abiertas se recargan con la nueva.
+    // No se espera la recarga: esa navegación necesita que la activación ya haya terminado.
+    if (old.length) {
+      const windows = await self.clients.matchAll({ type: 'window' });
+      windows.forEach((client) => client.navigate(client.url).catch(() => undefined));
+    }
+  })());
 });
+
+const NETWORK_TIMEOUT_MS = 3000;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const saveCopy = (request, response) => {
   if (response && response.ok) {
@@ -50,15 +60,16 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     const network = fetch(request).then((response) => saveCopy('./', response));
-    event.respondWith(
-      caches.match('./').then((cached) => {
-        if (cached) {
-          event.waitUntil(network.catch(() => undefined));
-          return cached;
-        }
-        return network;
-      }),
-    );
+    event.waitUntil(network.catch(() => undefined)); // aunque se muestre la guardada, la nueva queda lista
+    event.respondWith((async () => {
+      try {
+        const fresh = await Promise.race([network, wait(NETWORK_TIMEOUT_MS)]);
+        if (fresh) return fresh;
+      } catch {
+        // sin internet: se usa la versión guardada
+      }
+      return (await caches.match('./')) || network;
+    })());
     return;
   }
 
