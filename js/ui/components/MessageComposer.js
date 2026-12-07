@@ -1,4 +1,5 @@
 import { html } from '../../utils/html.js';
+import { safeUrl } from '../../utils/url.js';
 
 // El visitante elige qué necesita y obtiene un mensaje de WhatsApp listo para enviar.
 // Al cambiar la opción solo se actualizan la burbuja y el enlace: no se repinta todo
@@ -9,14 +10,16 @@ export class MessageComposer {
   #needs;
   #whatsApp;
   #selectedId;
+  #privacyUrl;
   #refs = {};
 
-  constructor({ i18n, needs, whatsApp }) {
+  constructor({ i18n, needs, whatsApp, privacyUrl = null }) {
     if (!needs.length) throw new Error('MessageComposer necesita al menos una opción');
     this.#i18n = i18n;
     this.#needs = needs;
     this.#whatsApp = whatsApp;
     this.#selectedId = needs[0].id;
+    this.#privacyUrl = privacyUrl;
   }
 
   template() {
@@ -43,6 +46,9 @@ export class MessageComposer {
           ${t('composer.send')}
         </a>
         <p class="composer__hint">${t('composer.hint')}</p>
+        ${this.#privacyUrl
+          ? html`<p class="composer__hint">${t('composer.consent')} <a class="text-link" href="${safeUrl(this.#privacyUrl)}">${t('composer.privacy')}</a>.</p>`
+          : ''}
       </div>
     `;
   }

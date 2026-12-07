@@ -1,13 +1,13 @@
 import { Component } from '../Component.js';
 import { html } from '../../utils/html.js';
 import { icons } from '../icons.js';
-import { avatar } from './Avatar.js';
+import { brandMark } from '../brandLogo.js';
 import { codeWindow } from './CodeWindow.js';
 import { statsTicker } from './StatsTicker.js';
 
 export class Hero extends Component {
   #person;
-  #logo;
+  #brand;
   #words;
   #trustPoints;
   #stats;
@@ -15,10 +15,10 @@ export class Hero extends Component {
   #createRotator;
   #rotators = [];
 
-  constructor({ person, logo, words, trustPoints, stats, whatsApp, createRotator, ...deps }) {
+  constructor({ person, brand, words, trustPoints, stats, whatsApp, createRotator, ...deps }) {
     super(deps);
     this.#person = person;
-    this.#logo = logo;
+    this.#brand = brand;
     this.#words = words;
     this.#trustPoints = trustPoints;
     this.#stats = stats;
@@ -27,14 +27,13 @@ export class Hero extends Component {
   }
 
   template() {
-    const name = this.#person.fullName;
     return html`
       <div class="hero__grid-bg" aria-hidden="true"></div>
       <div class="container hero__layout">
         <div class="hero__copy">
           <p class="hero__badge">
-            ${avatar({ person: this.#person, logo: this.#logo, label: this.t('a11y.photo', { name }) })}
-            <span><strong>${name}</strong><span>${this.t('hero.role')}</span></span>
+            <span class="hero__mark">${brandMark({ size: 26 })}</span>
+            <span><strong>${this.pick(this.#brand.tagline)}</strong><span>${this.t('hero.founded', { name: this.#person.shortName })}</span></span>
           </p>
 
           <h1 class="hero__title">

@@ -36,6 +36,7 @@ import { Footer } from '../ui/components/Footer.js';
 import { FloatingContact } from '../ui/components/FloatingContact.js';
 import { OfflineNotice } from '../ui/components/OfflineNotice.js';
 import { Testimonials } from '../ui/components/Testimonials.js';
+import { About } from '../ui/components/About.js';
 
 export function createI18n() {
   return new I18n({ dictionaries: { es, en }, fallback: siteConfig.fallbackLocale });
@@ -49,29 +50,30 @@ export function createI18n() {
  * @param theme       estado del tema claro/oscuro (si no llega, el botón muestra el oscuro por defecto)
  */
 export function createComponents({ region, i18n, browser, currency = createCurrencyState(), theme = null }) {
-  const { person, brand, contact, languages } = siteConfig;
+  const { person, brand, contact, languages, legal } = siteConfig;
   const whatsApp = new WhatsAppLinkBuilder(contact.whatsapp);
   const stats = buildPortfolioStats({ projects, technologyLogos, studiedTechnologies, languages });
 
-  const header = new Header({ root: region('site-header'), i18n, person, brand, navigation, languages, theme });
+  const header = new Header({ root: region('site-header'), i18n, brand, navigation, languages, theme });
 
   const components = [
     header,
     new Hero({
-      root: region('inicio'), i18n, person, logo: brand.logo, words: heroWords, trustPoints, stats, whatsApp,
+      root: region('inicio'), i18n, person, brand, words: heroWords, trustPoints, stats, whatsApp,
       createRotator: browser.createRotator,
     }),
     new Services({ root: region('servicios'), i18n, services, whatsApp, currency }),
     new Projects({ root: region('proyectos'), i18n, projects, card: new ProjectCard({ i18n }) }),
+    new About({ root: region('nosotros'), i18n, person, brand }),
     new Testimonials({ root: region('testimonios'), i18n, items: testimonials }),
     new Commitments({ root: region('compromisos'), i18n, items: commitments }),
     new Process({ root: region('proceso'), i18n, steps: processSteps }),
     new Faq({ root: region('preguntas'), i18n, items: faq }),
     new Contact({
       root: region('contacto'), i18n, contact, whatsApp,
-      composer: new MessageComposer({ i18n, needs, whatsApp }),
+      composer: new MessageComposer({ i18n, needs, whatsApp, privacyUrl: legal.privacy }),
     }),
-    new Footer({ root: region('site-footer'), i18n, person, brand, contact, navigation, whatsApp }),
+    new Footer({ root: region('site-footer'), i18n, person, brand, contact, navigation, whatsApp, legal }),
     new FloatingContact({ root: region('floating-contact'), i18n, whatsApp, watch: [region('inicio'), region('contacto')] }),
     new OfflineNotice({ root: region('offline-notice'), i18n, isOnline: browser.isOnline }),
   ];

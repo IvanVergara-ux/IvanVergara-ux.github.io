@@ -16,6 +16,27 @@
 
 export const projects = Object.freeze([
   {
+    id: 'vivap',
+    title: 'Vivap',
+    kind: { es: 'Sistema web para tienda', en: 'Web system for a store' },
+    category: 'systems',
+    tags: ['client', 'solo'],
+    summary: {
+      es: 'Web privada para la tienda Vivap: inventario, ventas y tarjetas de fidelidad, sincronizados al instante entre los celulares de sus tres dueños.',
+      en: 'Private web system for the Vivap store: inventory, sales and loyalty cards, synced instantly across its three owners’ phones.',
+    },
+    role: {
+      es: 'Diseño y desarrollo completo, con acceso privado para los dueños y una interfaz pensada para usarse rápido en el día a día.',
+      en: 'Full design and development, with private access for the owners and an interface built for fast day-to-day use.',
+    },
+    stack: ['React', 'Supabase', 'JavaScript'],
+    emblem: 'box',
+    tone: 'ink',
+    device: 'phone',
+    image: 'assets/projects/vivap.webp',
+    links: { repo: null, demo: null },
+  },
+  {
     id: 'ruta-segura-bolivar',
     title: 'Ruta Segura Bolívar',
     kind: { es: 'Aplicación móvil', en: 'Mobile app' },
@@ -76,27 +97,6 @@ export const projects = Object.freeze([
     tone: 'sky',
     device: 'phone',
     image: 'assets/projects/inventario-app.webp',
-    links: { repo: null, demo: null },
-  },
-  {
-    id: 'portafolio',
-    title: { es: 'Portafolio profesional', en: 'Professional portfolio' },
-    kind: { es: 'Sitio web', en: 'Website' },
-    category: 'web',
-    tags: ['personal', 'solo'],
-    summary: {
-      es: 'Sitio bilingüe de alto rendimiento con generador de mensajes para WhatsApp orientado a captar clientes.',
-      en: 'High-performance bilingual site with a WhatsApp message builder designed to win clients.',
-    },
-    role: {
-      es: 'Diseño y desarrollo desde cero, sin librerías externas, con una arquitectura modular basada en principios SOLID.',
-      en: 'Designed and built from scratch, with no external libraries, on a modular architecture based on SOLID principles.',
-    },
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    emblem: 'window',
-    tone: 'ink',
-    device: 'browser',
-    image: 'assets/projects/portafolio.webp',
     links: { repo: null, demo: null },
   },
 ]);

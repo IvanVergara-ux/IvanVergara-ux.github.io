@@ -20,8 +20,8 @@ export const commitments = Object.freeze([
     icon: 'layers',
     title: { es: 'Calidad de código', en: 'Code quality' },
     text: {
-      es: 'Aplico principios SOLID y buenas prácticas de ingeniería para que tu solución sea estable, escalable y fácil de mantener.',
-      en: 'I apply SOLID principles and engineering best practices so your solution is stable, scalable and easy to maintain.',
+      es: 'Aplicamos principios SOLID y buenas prácticas de ingeniería para que tu solución sea estable, escalable y fácil de mantener.',
+      en: 'We apply SOLID principles and engineering best practices so your solution is stable, scalable and easy to maintain.',
     },
   },
   {

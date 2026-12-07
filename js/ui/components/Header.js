@@ -3,9 +3,9 @@ import { html } from '../../utils/html.js';
 import { safeUrl } from '../../utils/url.js';
 import { icons } from '../icons.js';
 import { flag } from '../flags.js';
+import { brandLogo } from '../brandLogo.js';
 
 export class Header extends Component {
-  #person;
   #brand;
   #navigation;
   #languageNames;
@@ -14,10 +14,9 @@ export class Header extends Component {
   #localeToFocus = null;
   #theme;
 
-  constructor({ person, brand, navigation, languages = [], theme = null, ...deps }) {
+  constructor({ brand, navigation, languages = [], theme = null, ...deps }) {
     super(deps);
     this.#theme = theme;
-    this.#person = person;
     this.#brand = brand;
     this.#navigation = navigation;
     this.#languageNames = Object.fromEntries(languages.map((language) => [language.code, language.name]));
@@ -63,9 +62,8 @@ export class Header extends Component {
     return html`
       <a class="skip-link" href="#main">${this.t('a11y.skip')}</a>
       <div class="container topbar">
-        <a class="brand" href="#inicio" aria-label="${this.#person.fullName}">
-          <img class="brand__mark" src="${safeUrl(this.#brand.logo)}" alt="" width="34" height="34">
-          <span class="brand__name">${this.#person.shortName}</span>
+        <a class="brand" href="#inicio" aria-label="${this.#brand.name}, ${this.pick(this.#brand.tagline)}">
+          ${brandLogo({ height: 26 })}
         </a>
         <nav class="topbar__nav" id="menu-principal" aria-label="${this.t('a11y.nav')}">
           <ul class="topbar__links">

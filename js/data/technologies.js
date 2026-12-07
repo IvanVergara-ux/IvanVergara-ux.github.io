@@ -1,5 +1,5 @@
 // Logo de cada tecnología usada en js/data/projects.js (logos de Devicon, licencia MIT;
-// Room y REST no tienen logo oficial en Devicon: los suyos son diseños propios).
+// React y Supabase de Simple Icons, CC0; Room y REST son diseños propios).
 // Si una tecnología no tiene logo (null), se muestran sus iniciales.
 
 export const technologyLogos = Object.freeze({
@@ -24,6 +24,8 @@ export const technologyLogos = Object.freeze({
   'SQLite': 'assets/tech/sqlite.svg',
   'Room': 'assets/tech/room.svg',
   'REST': 'assets/tech/rest.svg',
+  'React': 'assets/tech/react.svg',
+  'Supabase': 'assets/tech/supabase.svg',
   'Factory Method': null,
   'Strategy': null,
 });
@@ -39,4 +41,6 @@ export const studiedTechnologies = Object.freeze([
   'PostgreSQL',
   'SQL Server',
   'Git',
+  'HTML',
+  'CSS',
 ]);

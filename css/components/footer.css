@@ -44,6 +44,12 @@
   color: var(--color-accent);
 }
 
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;

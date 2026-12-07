@@ -21,16 +21,16 @@ export const processSteps = Object.freeze([
     emblem: 'code',
     title: { es: 'Desarrollo', en: 'Development' },
     text: {
-      es: 'Construyo la solución y validas cada avance con tu retroalimentación.',
-      en: 'I build the solution and you validate each milestone with your feedback.',
+      es: 'Construimos la solución y validas cada avance con tu retroalimentación.',
+      en: 'We build the solution and you validate each milestone with your feedback.',
     },
   },
   {
     emblem: 'rocket',
     title: { es: 'Lanzamiento', en: 'Launch' },
     text: {
-      es: 'Publico el proyecto, te capacito en su uso y brindo acompañamiento para ajustes.',
-      en: 'I publish the project, train you to use it and support you with adjustments.',
+      es: 'Publicamos el proyecto, te capacitamos en su uso y te acompañamos con los ajustes.',
+      en: 'We publish the project, train you to use it and support you with adjustments.',
     },
   },
 ]);

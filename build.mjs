@@ -3,6 +3,7 @@
 //     aunque el internet sea lento o el JavaScript no cargue; también ayuda a Google)
 //   - un solo JavaScript minificado (todos los módulos unidos)
 //   - un solo CSS minificado (todas las hojas en el orden de index.html)
+//   - las páginas legales (privacidad.html y terminos.html) con su CSS unido y minificado
 //   - sitemap.xml y robots.txt para que Google encuentre e indexe la página
 //   - sw.js: service worker que guarda la página en el dispositivo (visitas siguientes
 //     instantáneas y funcionamiento sin conexión)
@@ -20,6 +21,7 @@ import { createComponents, createI18n, firstHeroWord } from './js/app/createComp
 import { siteConfig } from './js/config/site.config.js';
 
 const OUT = 'dist';
+const LEGAL_PAGES = ['privacidad.html', 'terminos.html'];
 const STYLESHEET = /^\s*<link rel="stylesheet" href="(css\/[^"]+)">\s*$/gm;
 
 const hash = (content) => createHash('sha256').update(content).digest('hex').slice(0, 10);
@@ -47,6 +49,27 @@ async function bundleStyles(html) {
   const name = `styles.${hash(code)}.css`;
   await writeFile(`${OUT}/${name}`, code);
   return name;
+}
+
+/** Una sola hoja de estilos por página, en el lugar de la primera; sin comentarios ni líneas vacías. */
+function linkSingleStylesheet(html, styles) {
+  let first = true;
+  return html
+    .replace(STYLESHEET, () => {
+      if (!first) return '';
+      first = false;
+      return `  <link rel="stylesheet" href="${styles}">`;
+    })
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\n\s*\n+/g, '\n');
+}
+
+async function buildLegalPages() {
+  for (const page of LEGAL_PAGES) {
+    const html = await readFile(page, 'utf8');
+    const styles = await bundleStyles(html);
+    await writeFile(`${OUT}/${page}`, linkSingleStylesheet(html, styles));
+  }
 }
 
 /** Escribe dentro de cada región de index.html el HTML que genera su componente (en español). */
@@ -99,6 +122,12 @@ async function writeSeoFiles() {
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+${LEGAL_PAGES.map((page) => `  <url>
+    <loc>${siteConfig.siteUrl}${page}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>`).join('\n')}
 </urlset>
 `;
   const robots = `User-agent: *
@@ -140,21 +169,14 @@ async function main() {
   const html = await readFile('index.html', 'utf8');
   const [script, styles] = await Promise.all([bundleScripts(), bundleStyles(html)]);
 
-  let firstStylesheet = true;
-  const output = prerender(html)
-    .replace(STYLESHEET, () => {
-      if (!firstStylesheet) return '';
-      firstStylesheet = false;
-      return `  <link rel="stylesheet" href="${styles}">`;
-    })
-    .replace('<script type="module" src="js/main.js"></script>', `<script type="module" src="${script}"></script>`)
-    .replace(/<!--[\s\S]*?-->/g, '') // sin comentarios en la versión publicada
-    .replace(/\n\s*\n+/g, '\n');
+  const output = linkSingleStylesheet(prerender(html), styles)
+    .replace('<script type="module" src="js/main.js"></script>', `<script type="module" src="${script}"></script>`);
 
   await writeFile(`${OUT}/index.html`, output);
   await cp('assets', `${OUT}/assets`, { recursive: true });
   await mkdir(`${OUT}/js`, { recursive: true });
   await cp('js/theme-init.js', `${OUT}/js/theme-init.js`); // se carga aparte, antes de pintar
+  await buildLegalPages();
   await writeFile(`${OUT}/.nojekyll`, '');
   await writeSeoFiles();
   const version = await writeServiceWorker();

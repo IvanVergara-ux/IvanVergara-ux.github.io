@@ -1,4 +1,4 @@
-# Portafolio de Iván Vergara Mercado
+# HERXE · sitio web
 
 Sitio estático en HTML, CSS y JavaScript con módulos, sin librerías ni compilación. Funciona en español e inglés.
 
@@ -95,7 +95,7 @@ Se cuentan las visitas y, por separado, los clics en WhatsApp, correo y GitHub c
 
 - `index.html` tiene las etiquetas de vista previa (imagen, título y descripción) que usan WhatsApp, Facebook y LinkedIn, y datos estructurados que le dicen a Google qué servicios ofreces y dónde.
 - La compilación genera `sitemap.xml` y `robots.txt`.
-- Para aparecer en Google más rápido: entra a [Google Search Console](https://search.google.com/search-console), agrega `https://ivanvergara-ux.github.io/` y envía el sitemap `sitemap.xml`.
+- Para aparecer en Google más rápido: entra a [Google Search Console](https://search.google.com/search-console), agrega `https://herxe-co.github.io/` y envía el sitemap `sitemap.xml`.
 
 ## Seguridad
 

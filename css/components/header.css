@@ -34,11 +34,17 @@
   text-decoration: none;
 }
 
+.brand {
+  color: var(--color-text);
+}
+
+/* Logo en SVG: toma el color del texto, así sirve en modo oscuro y claro */
+.brand__logo,
 .brand__mark {
+  display: block;
   flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  object-fit: contain;
+  width: auto;
+  fill: currentColor;
 }
 
 .topbar__nav {
@@ -152,10 +158,10 @@
   }
 }
 
-/* Celulares muy pequeños: solo el logo (el nombre completo sigue en la portada) */
-@media (max-width: 350px) {
-  .brand__name {
-    display: none;
+/* Celulares pequeños: el logo un poco más chico para que quepan los botones */
+@media (max-width: 400px) {
+  .topbar .brand__logo {
+    height: 21px;
   }
 }
 
